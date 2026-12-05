@@ -285,6 +285,12 @@ body.cur #cursor.ring svg{opacity:0}
   .marquee{flex-wrap:wrap;width:auto;justify-content:center}
   #loader,#dust,#needle{display:none}
 }
+/* client logo */
+.mark img{width:auto;height:62px;border-radius:6px}
+.footLogo{width:min(92vw,520px);margin:0 auto}
+#logoImg{width:min(92vw,600px,78vh);margin:0 auto;-webkit-mask:none;mask:none}
+#hero.hasLogo .tag,#hero.hasLogo .arcRing{display:none}
+#hero.hasLogo .heroText{padding-top:70px}
 </style>
 </head>
 <body>
@@ -310,7 +316,7 @@ body.cur #cursor.ring svg{opacity:0}
 <div id="cursor" aria-hidden="true"><i></i><svg viewBox="0 0 30 30" fill="none" stroke="#F3D58A" stroke-linecap="round"><path d="M1 1 22 22" stroke-width="2.2"/><ellipse cx="23.5" cy="23.5" rx="4" ry="1.8" transform="rotate(45 23.5 23.5)"/></svg></div>
 
 <nav>
-  <a class="mark" href="#hero"><span data-c="brand"></span><small data-c="house"></small></a>
+  <a class="mark" href="#hero"><img src="logo-mark.png" alt="SWASTI Clothing House"></a>
   <ul><li><a href="#story">Our Story</a></li><li><a href="#collection">Collection</a></li><li><a href="#festive">Bridal</a></li><li><a href="#maggam">Maggam</a></li><li><a href="#visit">Visit</a></li></ul>
   <a class="btn magnetic" href="#visit">Book a Fitting</a>
 </nav>
@@ -497,10 +503,8 @@ body.cur #cursor.ring svg{opacity:0}
 
 <!-- 12. FOOTER -->
 <footer>
-  <div class="shimmer" data-c="brand"></div>
-  <div class="sub" data-c="house"></div>
+  <img class="footLogo" src="logo.png" alt="SWASTI Clothing House, Elegance in Every Thread" loading="lazy">
   <div class="divider" style="margin-top:24px"><i></i><svg><use href="#lotus"/></svg><i></i></div>
-  <p class="tag" data-c="tagline"></p>
   <div class="links"><a id="igLink" target="_blank" rel="noopener">Instagram</a><a data-wa="Namaste SWASTI!">WhatsApp</a><a id="callFoot">Call</a><a href="#hero">Back to top</a></div>
   <p style="opacity:.55;font-size:.8rem">A CraftLanee brand · Kuppam · Demo website</p>
 </footer>
@@ -609,7 +613,7 @@ $("#mapLink").href = "https://maps.google.com/?q=" + encodeURIComponent(CONFIG.a
 
 /* Logo image replaces the text wordmark only if it loads */
 const logo = $("#logoImg");
-logo.onload = () => { logo.hidden = false; $("#wordmark").hidden = true; };
+logo.onload = () => { logo.hidden = false; $("#wordmark").hidden = true; $("#hero").classList.add("hasLogo"); };
 logo.src = CONFIG.logo;
 
 /* Gold-silk artwork used when a photo fails to load */
